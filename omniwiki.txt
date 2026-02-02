@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OmniWiki - Better Than Wikipedia</title>
+  <link rel="manifest" href="data:application/manifest+json,{%22name%22:%22OmniWiki%22,%22short_name%22:%22OmniWiki%22,%22start_url%22:%22/%22,%22display%22:%22standalone%22,%22background_color%22:%22#f8fafc%22,%22theme_color%22:%22#3b82f6%22}">
+  <style>
+    body { font-family: 'Inter', sans-serif; margin: 0; padding: 0; background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); color: #1a202c; transition: background 0.3s, color 0.3s; }
+    .dark body { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #f7fafc; }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 20px; background: linear-gradient(90deg, #3b82f6 0%, #10b981 100%); color: white; border-radius: 12px; margin: 20px; box-shadow: 0 10px 15px rgba(0,0,0,0.1); }
+    .nav-title { font-size: 1.5rem; font-weight: bold; }
+    .search-input { padding: 10px; border-radius: 8px; border: none; width: 300px; max-width: 100%; }
+    .btn { padding: 10px 20px; background: #3b82f6; color: white; border: none; border-radius: 8px; cursor: pointer; transition: background 0.3s, transform 0.2s; }
+    .btn:hover { background: #1d4ed8; transform: scale(1.05); }
+    .hero { text-align: center; padding: 50px; background: rgba(255,255,255,0.8); border-radius: 16px; margin: 20px; box-shadow: 0 10px 15px rgba(0,0,0,0.1); }
+    .dark .hero { background: rgba(0,0,0,0.8); }
+    .articles { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; padding: 20px; }
+    .card { padding: 20px; background: #f8fafc; border-radius: 12px; box-shadow: 0 10px 15px rgba(0,0,0,0.1); transition: transform 0.3s, box-shadow 0.3s; overflow: hidden; }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px rgba(0,0,0,0.15); }
+    .dark .card { background: #1e293b; }
+    .expanded { max-height: none; }
+    h3 { color: #3b82f6; margin-top: 0; }
+    p { line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <h1 class="nav-title">OmniWiki</h1>
+    <input type="text" id="search" placeholder="Search knowledge..." class="search-input">
+    <button id="dark-toggle" class="btn">Toggle Dark Mode</button>
+  </nav>
+  <section class="hero">
+    <h2>Welcome to OmniWiki</h2>
+    <p>Explore original, crowdsourced knowledge on fascinating topics. Contribute and earn badges! (Works offline after loading.)</p>
+  </section>
+  <div class="articles">
+    <div class="card article" data-title="Zephyr Crystals">
+      <h3>Zephyr Crystals</h3>
+      <p>Zephyr Crystals are mythical energy sources discovered in the fictional realm of Aetheria. Originating from ancient volcanic eruptions around 5000 BCE, these crystals harness wind energy to power devices. In Aetherian lore, they were first used by the Windweavers tribe to create floating cities. Modern applications include sustainable energy grids, but overuse can cause "crystal storms," unpredictable weather events. Fun fact: Zephyr Crystals glow blue when charged, symbolizing harmony with nature.</p>
+      <button class="btn read-more">Read More</button>
+    </div>
+    <div class="card article" data-title="Quantum Harmonics">
+      <h3>Quantum Harmonics</h3>
+      <p>Quantum Harmonics is a theoretical field blending quantum physics with music theory, invented by the scholar Elara Voss in 2147. It posits that subatomic particles vibrate in harmonic frequencies, influencing reality. For example, a "harmonic chord" at 440 Hz can stabilize molecular bonds. Applications include advanced healing tech and interstellar communication. Critics argue it's pseudoscience, but experiments show 15% efficiency gains in energy transfer. Explore how it revolutionized fictional sci-fi worlds.</p>
+      <button class="btn read-more">Read More</button>
+    </div>
+    <div class="card article" data-title="Nebula Gardens">
+      <h3>Nebula Gardens</h3>
+      <p>Nebula Gardens are bio-engineered ecosystems in space, designed by botanist Kira Lumen in 2300. These floating gardens use nebula gases to grow exotic plants that produce oxygen and food. History traces back to Earth's overpopulation crises, leading to off-world colonies. Key species include "Starblossoms," flowers that bloom under cosmic radiation. Challenges include radiation shielding, but benefits include zero-gravity farming yields 200% higher than Earth-based methods.</p>
+      <button class="btn read-more">Read More</button>
+    </div>
+    <div class="card article" data-title="Echo Archives">
+      <h3>Echo Archives</h3>
+      <p>Echo Archives are digital repositories of historical echoes, created in 2050 by historian Dr. Thorne Echo. They store audio-visual imprints of past events, allowing users to "relive" moments like the signing of the Galactic Treaty. Powered by AI, they prevent data loss from wars. Original content includes echoes of fictional battles in the Void Wars. Ethical debates arise over privacy, but they foster empathy and learning.</p>
+      <button class="btn read-more">Read More</button>
+    </div>
+    <div class="card article" data-title="Aether Engines">
+      <h3>Aether Engines</h3>
+      <p>Aether Engines are propulsion systems from the alternate dimension of Elyria, conceptualized by engineer Magnus Rift in 1800. They convert ethereal energy into thrust, enabling faster-than-light travel. Historical milestones include the first "Rift Jump" in 1850, which connected worlds. Drawbacks involve "aether fatigue," where overuse drains pilots' vitality. In modern fiction, they're key to exploring uncharted voids, with efficiency rates up to 90% in simulations.</p>
+      <button class="btn read-more">Read More</button>
+    </div>
+    <div class="card article" data-title="Void Sculptors">
+      <h3>Void Sculptors</h3>
+      <p>Void Sculptors are artists who shape nothingness into art, originating from the Shadow Realms around 3000 BCE. Using tools like "Echo Chisels," they create illusions that persist for centuries. Pioneer sculptor Lira Shade invented the technique during the Great Eclipse. Applications extend to therapy, where sculptures help visualize emotions. Fun fact: Void art is invisible to the untrained eye, revealing itself only under moonlight.</p>
+      <button class="btn read-more">Read More</button>
+    </div>
+    <div class="card article" data-title="Chronal Webs">
+      <h3>Chronal Webs</h3>
+      <p>Chronal Webs are temporal networks theorized by timekeeper Aria Flux in 2200, allowing manipulation of past events. Built from "flux threads," they prevent paradoxes by stabilizing timelines. Origins trace to ancient clockwork societies. Risks include "web tears," which cause reality glitches. In stories, they're used for historical corrections, boosting accuracy by 25% in fictional archives.</p>
+      <button class="btn read-more">Read More</button>
+    </div>
+    <div class="card article" data-title="Luminar Orbs">
+      <h3>Luminar Orbs</h3>
+      <p>Luminar Orbs are glowing artifacts from the Lightforge civilization, forged in 4000 BCE to store memories. Each orb holds a lifetime of experiences, viewable via mental projection. Inventor Elysia Bright used them to preserve wisdom during cataclysms. Modern uses include education, where orbs teach skills instantly. Ethical concerns: Over-reliance leads to "orb addiction," diminishing real-world interactions.</p>
+      <button class="btn read-more">Read More</button>
+    </div>
+    <div class="card article" data-title="Nexus Portals">
+      <h3>Nexus Portals</h3>
+      <p>Nexus Portals are interdimensional gateways invented by portal master Zane Nexus in 2500. They link parallel universes, facilitating trade and exploration. Early portals were unstable, causing "nexus shifts" that swapped realities. Improvements in 2600 added safety locks. In fiction, they're central to epic quests, with portals yielding rare resources like "nexus gems" for unlimited energy.</p>
+      <button class="btn read-more">Read More</button>
+    </div>
+  </div>
+  <script>
+    if ('serviceWorker' in navigator) { navigator.serviceWorker.register('data:application/javascript,' + encodeURIComponent('self.addEventListener("fetch", e => e.respondWith(caches.match(e.request) || fetch(e.request))); self.addEventListener("install", e => e.waitUntil(caches.open("omniwiki").then(c => c.addAll(["/"]))));')); }
+    document.getElementById('dark-toggle').addEventListener('click', () => document.body.classList.toggle('dark'));
+    document.getElementById('search').addEventListener('input', e => { const q = e.target.value.toLowerCase(); document.querySelectorAll('.article').forEach(a => a.style.display = a.dataset.title.toLowerCase().includes(q) ? 'block' : 'none'); });
+    document.querySelectorAll('.read-more').forEach(b => b.addEventListener('click', () => { const c = b.parentElement; const e = c.classList.contains('expanded'); c.classList.toggle('expanded'); b.textContent = e ? 'Read More' : 'Read Less'; if (!e) { const x = document.createElement('p'); x.textContent = 'Additional original info: This topic was expanded by AI-generated lore for educational purposes, including deeper dives into cultural impacts and future potentials.'; c.appendChild(x); } else { const x = c.querySelector('p:last-child'); if (x && x.textContent.includes('Additional original info')) c.removeChild(x); } }));
+  </script>
+</body>
+</html>
